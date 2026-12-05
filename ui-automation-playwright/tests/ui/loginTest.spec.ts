@@ -1,30 +1,27 @@
-import {test, expect} from '@playwright/test';  
+import {test} from '@playwright/test';
+import LoginPage from '../../pages/loginPage'; 
+import InventoryPage from '../../pages/inventoryPage';
 
 test('allows a standard user to log in', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com');
-  await expect(page.locator('.login_logo')).toHaveText('Swag Labs');
-  await page.getByPlaceholder('Username').fill('standard_user');
-  await page.getByPlaceholder('Password').fill('secret_sauce');
-  await page.getByTestId('login-button').click();
-  await expect(page.getByTestId('title')).toHaveText('Products');
+  const loginPage = new LoginPage(page);
+  const inventoryPage = new InventoryPage(page);
+
+  await loginPage.loginAsStandardUser();
+  await inventoryPage.expectInventoryPageDisplayed();
 });
 
-test('shows an error for a locked-out user', async ({page}) => {
-  await page.goto('https://www.saucedemo.com');
-  await expect(page.locator('.login_logo')).toHaveText('Swag Labs');
-  await page.getByPlaceholder('Username').fill('locked_out_user');
-  await page.getByPlaceholder('Password').fill('secret_sauce');
-  await page.getByTestId('login-button').click();
-  await expect(page.getByRole('alert')).toHaveText('Epic sadface: Sorry, this user has been locked out.');
-   await expect(page.getByText('Swag Labs')).toBeVisible();
+test('rejects a locked-out user', async ({page}) => {
+  const loginPage = new LoginPage(page);
+
+  await loginPage.login('locked_out_user', 'secret_sauce');
+  await loginPage.expectAlertTextDisplayed('Epic sadface: Sorry, this user has been locked out.');
+  await loginPage.expectLoginPageVisible();
 });
 
-test('shows an error for invalid credentials', async ({page}) => {
-  await page.goto('https://www.saucedemo.com');
-  await expect(page.locator('.login_logo')).toHaveText('Swag Labs');
-  await page.getByPlaceholder('Username').fill('wrong_username');
-  await page.getByPlaceholder('Password').fill('secret_sauce');
-  await page.getByTestId('login-button').click();
-  await expect(page.getByRole('alert')).toHaveText('Epic sadface: Username and password do not match any user in this service');
-  await expect(page.locator('.login_logo')).toHaveText('Swag Labs');
+test('rejects invalid credentials', async ({page}) => {
+  const loginPage = new LoginPage(page);
+
+  await loginPage.login('wrong_username', 'secret_sauce');
+  await loginPage.expectAlertTextDisplayed('Epic sadface: Username and password do not match any user in this service');
+  await loginPage.expectLoginPageVisible();
 });

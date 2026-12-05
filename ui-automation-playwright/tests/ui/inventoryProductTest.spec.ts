@@ -1,16 +1,19 @@
 import {test, expect} from '@playwright/test';
+import LoginPage from '../../pages/loginPage';
+import InventoryPage from '../../pages/inventoryPage';
+import { products } from '../../test-data/products';
 
 test('adds and removes a product from the cart', async ({page}) => {
-    await page.goto('https://www.saucedemo.com');
-    await expect(page.locator('.login_logo')).toHaveText('Swag Labs');
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByPlaceholder('Password').fill('secret_sauce');
-    await page.getByTestId('login-button').click();
-    await expect(page.getByTestId('title')).toHaveText('Products');
-    await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
-    await expect(page.getByTestId('remove-sauce-labs-backpack')).toBeVisible();
-    await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
-    await page.getByTestId('remove-sauce-labs-backpack').click();
-    await expect(page.getByTestId('add-to-cart-sauce-labs-backpack')).toBeVisible();
-    await expect(page.getByTestId('shopping-cart-badge')).toBeHidden();
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+
+    await loginPage.loginAsStandardUser();
+    await inventoryPage.expectInventoryPageDisplayed();
+
+    await inventoryPage.addProductToCart(products.backpack.testId);
+    await expect(inventoryPage.getRemoveFromCartButton(products.backpack.testId)).toBeVisible();
+    await expect(inventoryPage.shoppingCartBadge).toHaveText('1');
+    await inventoryPage.removeProductFromCart(products.backpack.testId);
+    await expect(inventoryPage.getAddToCartButton(products.backpack.testId)).toBeVisible();
+    await expect(inventoryPage.shoppingCartBadge).toHaveCount(0);
 });
