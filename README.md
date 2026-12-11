@@ -1,6 +1,7 @@
 # QA Automation Toolkit
 
 [![Java Automation](https://github.com/bmilovanovic13/qa-automation-toolkit/actions/workflows/java.yml/badge.svg)](https://github.com/bmilovanovic13/qa-automation-toolkit/actions/workflows/java.yml)
+[![Playwright Automation](https://github.com/bmilovanovic13/qa-automation-toolkit/actions/workflows/playwright.yml/badge.svg)](https://github.com/bmilovanovic13/qa-automation-toolkit/actions/workflows/playwright.yml)
 
 [![Allure Report](https://img.shields.io/badge/Allure-Latest%20Report-blue)](https://bmilovanovic13.github.io/qa-automation-toolkit/)
 
@@ -9,6 +10,8 @@
 ![TestNG](https://img.shields.io/badge/TestNG-Testing-red)
 ![RestAssured](https://img.shields.io/badge/RestAssured-API-blue)
 ![Maven](https://img.shields.io/badge/Maven-Build-purple)
+![Playwright](https://img.shields.io/badge/Playwright-UI_Automation-2EAD33)
+![TypeScript](https://img.shields.io/badge/TypeScript-Testing-blue)
 ![Allure](https://img.shields.io/badge/Allure-Reporting-yellow)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI/CD-black)
 
@@ -37,12 +40,13 @@ The toolkit is structured as a collection of independent automation modules that
 * 📊 Allure Report: https://bmilovanovic13.github.io/qa-automation-toolkit/
 * ⚙️ GitHub Actions: Java Automation Pipeline
 * ☕ Java Automation Module: [test-automation-java](./test-automation-java/README.md)
+* 🎭 Playwright Automation Module: [ui-automation-playwright](./ui-automation-playwright/README.md)
 
 ---
 
 ## 🚀 Current Capabilities
 
-### UI Automation
+### UI Automation (Selenium)
 
 * Selenium WebDriver
 * Page Object Model
@@ -50,6 +54,13 @@ The toolkit is structured as a collection of independent automation modules that
 * Screenshot capture on failure
 * Explicit wait abstraction
 * Smoke and regression execution
+
+### UI Automation (Playwright)
+
+* Playwright Test with TypeScript
+* Page Object Model and custom fixtures
+* Login, cart, and checkout scenarios
+* Chromium CI execution and HTML report artifacts
 
 ### API Automation
 
@@ -107,13 +118,21 @@ The toolkit is structured as a collection of independent automation modules that
 
 ---
 
-### 🔹 Playwright (Planned)
+### 🔹 Playwright Automation
 
-**Planned Focus**
+**Tech Stack**
 
-* Modern browser automation
-* Fast end-to-end execution
-* Cross-browser testing
+* Playwright Test
+* TypeScript
+* GitHub Actions
+
+**Coverage**
+
+* UI testing
+* Login, cart, and checkout flows
+* Page Object Model and custom fixtures
+* Cross-browser execution (Chromium in CI; Firefox and WebKit locally)
+* HTML reporting
 
 👉 [ui-automation-playwright](./ui-automation-playwright/README.md)
 
@@ -159,13 +178,18 @@ The Java automation module includes:
 
 Latest report is automatically published via GitHub Pages.
 
+### Playwright Automation
+
+* HTML report uploaded as a GitHub Actions artifact
+* Artifact is retained for 14 days
+
 ---
 
 ## 🔮 Roadmap
 
 ### Near Term
 
-* Playwright automation module
+* Add Playwright API test coverage
 * k6 performance testing module
 * Additional business flow coverage
 
